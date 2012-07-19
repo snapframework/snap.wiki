@@ -12,7 +12,17 @@ Let's say we have an app with two snaplets, a logger and a wiki.  You're writing
 
 ### Lens b (Snaplet Logger) -> Handler b v a
 
-### Handler b (Wiki b) a
+### Pass a lens to the Initializer
+
+    Handler b (Wiki b) a
+
+The initializer stores the lens in the wiki state data structure and the handlers use it to call the logger handlers.
+
+### Pass a Handler to the Initializer
+
+    Handler b (Wiki b) a
+
+The initializer stoes handlers in the wiki state data structure and the handlers retrieve them and call them directly.
 
 ### Use a HasLogger type class
 
