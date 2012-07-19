@@ -35,7 +35,7 @@ The logical way to fix the problem with the last approach is to pass the logger 
 
     data Wiki b = Wiki
         { loggerLens :: Lens b (Snaplet Logger)
-        , ... -- the rest of the wiki state
+        , ...
         }
     initWiki lens = makeSnaplet ... $ do
         ...
@@ -43,7 +43,7 @@ The logical way to fix the problem with the last approach is to pass the logger 
 
 The initializer stores the lens in the wiki state data structure and the handlers use it to call the logger handlers.
 
-### Pass a Handler to the Initializer
+### Pass handlers to the Initializer
 
 It may be the case that the wiki snaplet only needs one or two functions provided by the logger snaplet.  If that is the case, then instead of passing the logger lens into the wiki initializer, you could pass the actual handlers into the wiki initializer.  It might look something like this:
 
