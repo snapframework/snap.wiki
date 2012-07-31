@@ -2,6 +2,37 @@ Snaplets are an abstraction for building web apps with composable parts.
 
 # Using Snaplets
 
+## Adding a Snaplet to your Application
+
+Adding a snaplet to your application is an easy three-step process.
+
+1. Add the snaplet to your application state
+1. Initialize the snaplet in your application initializer with `nestSnaplet`
+1. Return the initialized value in the constructed App
+
+For example, to add the Foo snaplet to your application, first you'll include `Snaplet Foo` in your `App` data structure like this:
+
+    data App = App
+        { _heist :: Snaplet (Heist App)
+        , _foo   :: Snaplet Foo
+        }
+
+Next you'll add a line like this to your application initializer.
+
+    f <- nestSnaplet "" foo $ fooInit fooParam
+
+Then add `f` to the App that is returned by the initializer.
+
+    return $ App h f
+
+## Calling snaplet functions
+
+Many of the functions provided by snaplets will have type signatures like `fooFunc :: ... -> Handler b Foo a`.  In order to use these functions, you have to transform them to something that will work in a bigger context.  The functions defined in the [MonadSnaplet type class](http://hackage.haskell.org/packages/archive/snap/0.9.1.1/doc/html/Snap-Snaplet.html#t:MonadSnaplet) provide this functionality.  The most common of these functions is `with`:
+
+    with :: Lens v (Snaplet v') -> m b v' a -> m b v a	 
+
+This function can let us convert a `Handler b v'` into a `Handler b v` provided we have a `Lens v (Snaplet v')`.  For a top level application you will usually be working with handlers of type `Handler App App`, so in order to work with the Foo snaplet, you need to convert `Handler b Foo a` into `Handler App App a`.
+
 # Writing Snaplets
 
 ## Calling snaplets from other snaplets
