@@ -1,4 +1,4 @@
-Snaplets are an abstraction for building web apps with composable parts.
+A snaplet is a composable web app.
 
 # Using Snaplets
 
