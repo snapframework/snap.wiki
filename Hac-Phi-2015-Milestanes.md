@@ -1,16 +1,16 @@
-## `ToJSON/FromJSON`-like typeclass for configurator
+### `ToJSON/FromJSON`-like typeclass for configurator
 
  - What aeson values can/can't configurator support?
  - Use of json-schema?
 
-## Benchmarks
+### Benchmarks
 
  - Which libraries to compare against
  - What levels of what variables?
 
-## Release notes
+### Release notes
 
-## Update old templates, add one with more features
+### Update old templates, add one with more features
 
  - Postgres
  - Reflex multi-compiler
