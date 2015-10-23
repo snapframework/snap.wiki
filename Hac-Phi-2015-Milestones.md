@@ -15,3 +15,4 @@
  - Postgres
  - Reflex multi-compiler
  - Servant
+ - Get project templates automatically tested with Travis
